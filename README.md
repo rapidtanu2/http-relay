@@ -42,7 +42,16 @@ HTTP_RELAY_ALLOWED_HOSTS=example.com,www.example.com
 HTTP_RELAY_ALLOWED_CLIENT_CIDRS=100.64.0.0/10,127.0.0.0/8,::1/128,172.16.0.0/12
 ```
 
-> **Note:** `.env` は `.gitignore` に含まれており、Git 管理対象外です。`HTTP_RELAY_PORT` を変更すると待受ポートも変更されます。`COMPOSE_FILE=compose.yml:compose.localhost.yml` を有効にすると、Tailscale IP に加えて `127.0.0.1:${HTTP_RELAY_PORT}` からも接続できるようになります。
+> **Note:** `.env` は `.gitignore` に含まれており、Git 管理対象外です。`HTTP_RELAY_PORT` を変更すると待受ポートも変更されます。
+
+### 1-2. `127.0.0.1`（ローカルホスト）からのアクセス許可の切り替え
+
+デフォルトでは安全のため Tailscale IP（`HTTP_RELAY_BIND_IP`）のみで待ち受け、同一マシン上の `127.0.0.1` からの接続は拒否します。
+同一マシン内の他ツール等からも `127.0.0.1:${HTTP_RELAY_PORT}` 経由で利用したい場合は、`.env` の以下の行のコメントを外してください（再び閉じる場合はコメントアウトして `docker compose up -d` を再実行します）。
+
+```env
+COMPOSE_FILE=compose.yml:compose.localhost.yml
+```
 
 ### 2. 起動
 
