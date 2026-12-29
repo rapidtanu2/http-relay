@@ -1,0 +1,16 @@
+name: http-relay
+services:
+  http-relay:
+    build:
+      context: .
+    container_name: http-relay
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${HTTP_RELAY_BIND_IP:?HTTP_RELAY_BIND_IP must be set in .env}:${HTTP_RELAY_PORT:-18080}:18080"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
