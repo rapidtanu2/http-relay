@@ -36,11 +36,13 @@ cp .env.example .env
 ```env
 HTTP_RELAY_BIND_IP=100.x.y.z
 HTTP_RELAY_PORT=18080
+# 127.0.0.1 からのアクセスも許可したい場合はコメントを外す
+# COMPOSE_FILE=compose.yml:compose.localhost.yml
 HTTP_RELAY_ALLOWED_HOSTS=example.com,www.example.com
 HTTP_RELAY_ALLOWED_CLIENT_CIDRS=100.64.0.0/10,127.0.0.0/8,::1/128,172.16.0.0/12
 ```
 
-> **Note:** `.env` は `.gitignore` に含まれており、Git 管理対象外です。
+> **Note:** `.env` は `.gitignore` に含まれており、Git 管理対象外です。`HTTP_RELAY_PORT` を変更すると待受ポートも変更されます。`COMPOSE_FILE=compose.yml:compose.localhost.yml` を有効にすると、Tailscale IP に加えて `127.0.0.1:${HTTP_RELAY_PORT}` からも接続できるようになります。
 
 ### 2. 起動
 

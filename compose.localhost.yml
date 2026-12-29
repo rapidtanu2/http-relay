@@ -1,0 +1,4 @@
+services:
+  http-relay:
+    ports:
+      - "127.0.0.1:${HTTP_RELAY_PORT:-18080}:18080"
